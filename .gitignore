@@ -5,13 +5,15 @@
 *.pch
 
 # Executables produced by the examples
-/list/list
-/vector/vec
-/vector/vector_tests
-/shared_ptr/shared_ptr_tests
+/data_structures/list/list
+/data_structures/vector/vec
+/data_structures/vector/vector_tests
+/data_structures/bst/bst
+/data_structures/unionString/unionString
+/smart_pointers/shared_ptr/shared_ptr_tests
 /algorithms/merge/a.out
 /algorithms/merge/merge_test
-/test/inlineVar/a.out
+/cpp_features/inline_variables/a.out
 
 # Common build and IDE artifacts
 /build/

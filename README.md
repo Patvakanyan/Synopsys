@@ -1,79 +1,86 @@
 # C++ Practice
 
-Small, independent C++ exercises covering data structures, algorithms, and
-HackerRank problems. Most examples have their own `main` function, so build and
-run them separately rather than linking the whole repository together.
+Small, independent C++ exercises grouped by topic. Most examples have their own
+`main` function, so build and run each project separately.
 
 ## Repository layout
 
-- `list/` — doubly linked list implementation and demo program.
-- `vector/` — `vector2` dynamic-array implementation, demo, and tests.
-- `bst/` — binary search tree implementation, demo, and tests.
-- `algorithms/merge/` — merge sort implementation and demo.
-- `HackerRank/Arrays/` — array challenge solutions.
-- `HackerRank/LinkedLists/` — linked-list challenge solutions.
-- `HackerRank/WarmUpChallenges/` — warm-up challenge solutions.
-- `test/` — small language-feature examples, including inline variables.
+```text
+Synopsys/
+├── algorithms/
+│   ├── bit_manipulation/
+│   │   ├── findTwoUnique/
+│   │   ├── repeated_numbers/
+│   │   ├── two_unique_numbers.cpp
+│   │   └── xor_scratch.cpp
+│   ├── heapSort/
+│   ├── maximum_subarray/
+│   └── merge/
+├── cpp_features/
+│   ├── class_struct/
+│   ├── exceptions/
+│   ├── inline/
+│   ├── inline_variables/
+│   ├── strings/
+│   └── vtable/
+├── data_structures/
+│   ├── bst/
+│   ├── list/
+│   ├── unionString/
+│   └── vector/
+├── problems/
+│   ├── HackerRank/
+│   │   ├── Arrays/
+│   │   ├── LinkedLists/
+│   │   └── WarmUpChallenges/
+│   └── firstNonRepeatingCharacter/
+├── scripts/
+└── smart_pointers/
+    └── shared_ptr/
+```
+
+- `algorithms/` contains sorting, maximum-subarray, and bit-manipulation exercises.
+- `cpp_features/` contains language examples and experiments.
+- `data_structures/` contains containers and their demos or tests.
+- `problems/` contains coding-challenge solutions.
+- `scripts/` contains shell practice scripts.
+- `smart_pointers/` contains the custom shared pointer and its tests.
 
 ## Build and run
 
-From the repository root, build the list, vector, BST, union string, and merge
-sort programs with:
+The list, vector, BST, union string, and shared pointer projects have their own
+Makefiles. Use a C++17 compiler and run these commands from the repository root:
 
 ```sh
-make -j
-./build/bin/merge
-make test
+make -C data_structures/list
+./data_structures/list/list
+
+make -C data_structures/vector
+./data_structures/vector/vec
+
+make -C data_structures/bst
+./data_structures/bst/bst
+
+make -C data_structures/unionString
+./data_structures/unionString/unionString
+
+make -C smart_pointers/shared_ptr
+./smart_pointers/shared_ptr/shared_ptr_tests
 ```
 
-Build one program with `make list`, `make vector`, `make bst`, `make unionString`,
-or `make merge`. Executables are placed in `build/bin/`. The root Makefile tracks
-header dependencies automatically and supports compiler overrides such as
-`make CXX=clang++`. Run `make help` for cleanup and rebuild commands.
-Unfinished examples and HackerRank snippets are excluded from the root build.
-
-The `list`, `vector`, and `bst` directories have Makefiles and require a C++17
-compiler.
+Run the available test targets with:
 
 ```sh
-make -C list
-./list/list
-
-make -C vector
-./vector/vec
-
-make -C bst
-./bst/bst
+make -C data_structures/vector test
+make -C data_structures/bst test
+make -C smart_pointers/shared_ptr test
 ```
 
-Run the vector test executable with:
+These Makefiles also provide `clean`, `fclean`, and `re` targets. For example,
+`make -C smart_pointers/shared_ptr fclean` removes its generated objects and
+executable.
 
-```sh
-make -C vector test
-```
-
-Run the BST test executable with:
-
-```sh
-make -C bst test
-```
-
-The BST demo prints the tree sideways, with the root at the left and deeper
-levels indented:
-
-```text
-        14
-    10
-8
-        6
-    3
-        1
-```
-
-The Makefiles also provide `clean`, `fclean`, and `re` targets. For example,
-`make -C vector fclean` removes its generated objects and executables.
-
-Compile the merge sort demo directly from the repository root:
+Compile the merge sort demo directly:
 
 ```sh
 c++ -std=c++17 -Wall -Wextra -Werror \
@@ -81,6 +88,6 @@ c++ -std=c++17 -Wall -Wextra -Werror \
 /tmp/merge
 ```
 
-The remaining examples are standalone practice files. Compile the source file
-you want to work on with a C++17 compiler; HackerRank solutions may expect the
-platform's input format or provided data structures.
+The remaining examples are standalone practice files. Compile each example's
+source files separately; HackerRank solutions may expect the platform's input
+format or provided data structures.

@@ -37,6 +37,25 @@ SharedPtr<T> &SharedPtr<T>::operator=(const SharedPtr &val) noexcept
 }
 
 template <typename T>
+SharedPtr<T>::SharedPtr(SharedPtr &&other) noexcept
+	: controlBlock(other.controlBlock)
+{
+	other.controlBlock = nullptr;
+}
+
+template <typename T>
+SharedPtr<T> &SharedPtr<T>::operator=(SharedPtr &&other) noexcept
+{
+	if (this != &other)
+	{
+		clean();
+		controlBlock = other.controlBlock;
+		other.controlBlock = nullptr;
+	}
+	return *this;
+}
+
+template <typename T>
 void SharedPtr<T>::clean() noexcept
 {
 	if (!controlBlock)

@@ -17,6 +17,9 @@ public:
 	SharedPtr(const SharedPtr &val) noexcept;
 	SharedPtr &operator=(const SharedPtr &val) noexcept;
 
+	SharedPtr(SharedPtr &&other) noexcept;
+	SharedPtr &operator=(SharedPtr &&other) noexcept;
+
 	T &operator*();
 	T &operator*() const;
 	void clean() noexcept;
