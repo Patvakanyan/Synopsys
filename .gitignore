@@ -8,6 +8,7 @@
 /list/list
 /vector/vec
 /vector/vector_tests
+/shared_ptr/shared_ptr_tests
 /algorithms/merge/a.out
 /algorithms/merge/merge_test
 /test/inlineVar/a.out
